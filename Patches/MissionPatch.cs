@@ -1,36 +1,9 @@
 using HarmonyLib;
-using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
 using TroopsDropAllWeapons.Core;
 using TroopsDropAllWeapons.Diagnostics;
 
 namespace TroopsDropAllWeapons.Patches;
-
-// TDAW-FEATURE: Troops drop all their weapons on death, holstered ones too | gate: setting:DropArrowsBolts/DropThrowingWeapons/DropBowsCrossbows/DropMeleeWeapons/DropShields (+ DoNotDropEmptyAmmo, ArenaOnly) | Postfix: drops what is left after vanilla removed the agent
-[HarmonyPatch(typeof(Mission), "OnAgentRemoved")]
-internal class MissionOnAgentRemovedPatch
-{
-    private static void Postfix(Agent affectedAgent, AgentState agentState)
-    {
-        if (GameNetwork.IsClientOrReplay || agentState == AgentState.Routed) return;
-        if (affectedAgent == null || !affectedAgent.IsHuman || affectedAgent.AgentVisuals == null) return;
-        if ((affectedAgent.GetAgentFlags() & AgentFlag.CanWieldWeapon) == 0) return;
-        if (DropRules.IsBlockedByArenaOnly(Mission.Current)) return;
-
-        for (EquipmentIndex slot = EquipmentIndex.WeaponItemBeginSlot; slot < EquipmentIndex.ExtraWeaponSlot; slot++)
-        {
-            MissionWeapon weapon = affectedAgent.Equipment[slot];
-            if (weapon.IsEmpty) continue;
-
-            WeaponComponentData? primaryWeapon = weapon.Item?.PrimaryWeapon;
-            if (primaryWeapon == null) continue;
-            if (!DropRules.ShouldDrop(primaryWeapon.WeaponClass)) continue;
-            if (DropRules.IsSkippedEmptyAmmo(primaryWeapon, weapon)) continue;
-
-            DropRules.DropItem(affectedAgent, slot, primaryWeapon.WeaponClass);
-        }
-    }
-}
 
 // TDAW-FEATURE: Mission counters in the log file | gate: setting:LoggingEnabled | Postfix: reads the counters after vanilla ticked
 [HarmonyPatch(typeof(Mission), nameof(Mission.OnTick))]

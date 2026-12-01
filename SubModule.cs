@@ -26,6 +26,13 @@ public class SubModule : MBSubModuleBase
         _harmony.PatchAll(typeof(SubModule).Assembly);
         ArtemCoreCompat.TryApply(_harmony);
     }
+    
+    // TDAW-FEATURE: Dying troops drop the rest of their weapons, the game's own drops stay as they are | gate: setting:DropArrowsBolts/DropThrowingWeapons/DropBowsCrossbows/DropMeleeWeapons/DropShields (+ DoNotDropEmptyAmmo, ArenaOnly) | Event: Mission.OnItemDrop, raised by the engine's drop after the slot is emptied
+    public override void OnMissionBehaviorInitialize(Mission mission)
+    {
+        base.OnMissionBehaviorInitialize(mission);
+        mission.OnItemDrop += DeathDrops.OnItemDrop;
+    }
 
     public override void OnGameEnd(Game game)
     {

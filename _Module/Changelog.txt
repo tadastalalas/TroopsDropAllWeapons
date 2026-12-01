@@ -1,4 +1,8 @@
-﻿TDAW v1.5.7.1 :
+﻿TDAW v1.5.7.2 :
+
+- Fixed a crash to desktop in battles when troops die with weapon dropping enabled (CTD with EventViewer crash in Mission.Tick_Patch4).
+
+TDAW v1.5.7.1 :
 
 - Fixed a crash or the mod stopping to work after loading a save while already playing another one.
 - "Drop Bows/Crossbows", "Drop Melee Weapons" and "Drop Shields" are now on by default.

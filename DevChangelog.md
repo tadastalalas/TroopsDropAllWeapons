@@ -1,3 +1,12 @@
+## TDAW v1.5.7.2
+
+- Death drops moved from `Mission.OnAgentRemoved` to the `Mission.OnItemDrop` event (subscribed in `SubModule.OnMissionBehaviorInitialize`, new `Core\DeathDrops.cs`). A Postfix on `Mission.SpawnWeaponAsDropFromAgent` was never called in game.
+  - First engine drop of a dying troop (not active or health 0): copies the other allowed slots with `SpawnWeaponWithNewEntityAux` (`hasLifeTime: true`) at the slot's weapon mesh frame (`GetWeaponEntityFromEquipmentSlot`), feet + `Balance.DeathDropHeight` as fallback.
+  - Later engine drop: our copies of slots that are now empty: `RequestDeletionOnNextTick` on our copy. Vanilla drops are never changed. Troops are tracked in a `ConditionalWeakTable<Agent, …>`.
+  - `OnAgentRemoved` log Postfix removed. Log (LoggingEnabled): one line per troop given copies, one per copy removed. Drops by living troops (banner pickup, ArtemCore) are ignored. A troop that drops nothing at death (it already dropped everything while alive) gets no copies.
+- Save compatibility: none (the mod saves nothing).
+- Test: `..\Build-AllVersions.ps1`; large field battle with every drop setting on, no crash; holstered weapons on the ground next to dead troops, disappearing after 180 s.
+
 ## TDAW v1.5.7.1
 
 - Harmony id `TroopsDropAllWeapons` → `TroopsDropAllWeapons.Harmony` (`Core\ModInfo.cs` `HarmonyId` = `ModuleId + ".Harmony"`).

@@ -2,14 +2,17 @@ using System;
 using SandBox.Missions.MissionLogics.Arena;
 using SandBox.Tournaments.MissionLogics;
 using TaleWorlds.Core;
+using TaleWorlds.Engine;
+using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 using TroopsDropAllWeapons.Diagnostics;
 
 namespace TroopsDropAllWeapons.Core;
 
-// Drop rules shared by the death-drop patch, the vanilla empty-ammo patch and the ArtemCore compat.
+// Drop rules shared by the death drops, the vanilla empty-ammo patch and the ArtemCore compat.
 internal static class DropRules
 {
+    private const WeaponFlags BurningAreaFlags = WeaponFlags.AffectsArea | WeaponFlags.Burning;
     private static bool _dropFailureLogged;
 
     // "Arena Only" is on and the mission is neither an arena practice fight nor a tournament fight.
@@ -75,6 +78,29 @@ internal static class DropRules
             LogDropFailure(e);
         }
     }
+    
+    // Spawns a copy of a dying troop's weapon. Agent.DropItem is not called: on a removed troop it can crash the engine.
+    internal static SpawnedItemEntity? SpawnDeathDrop(Mission mission, MissionWeapon weapon, MatrixFrame frame)
+    {
+        try
+        {
+            Mission.WeaponSpawnFlags flags = Mission.WeaponSpawnFlags.WithPhysics
+                                             | (weapon.IsAnyConsumable() ? Mission.WeaponSpawnFlags.WithHolster : Mission.WeaponSpawnFlags.WithoutHolster);
+
+            GameEntity entity = mission.SpawnWeaponWithNewEntityAux(weapon, flags, frame, -1, null, hasLifeTime: true);
+            MissionDiagnostics.CountModDrop();
+            return entity.GetFirstScriptOfType<SpawnedItemEntity>();
+        }
+        catch (Exception e)
+        {
+            LogDropFailure(e);
+            return null;
+        }
+    }
+
+    // Fire pots: vanilla DropItem throws them as a missile instead of dropping them.
+    internal static bool IsBurningAreaWeapon(WeaponComponentData primaryWeapon) =>
+        (primaryWeapon.WeaponFlags & BurningAreaFlags) == BurningAreaFlags;
 
     // Logged once per session so a failing drop cannot flood the log.
     private static void LogDropFailure(Exception e)
@@ -82,6 +108,6 @@ internal static class DropRules
         if (_dropFailureLogged) return;
 
         _dropFailureLogged = true;
-        TdawLog.Error("DropItem failed.", e);
+        TdawLog.Error("Weapon drop failed.", e);
     }
 }

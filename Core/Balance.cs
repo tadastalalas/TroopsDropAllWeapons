@@ -17,4 +17,10 @@ internal static class Balance
 
     // Runtime ids at RuntimeIdCap and fewer freed ids than this: the log reports the id pool as exhausted.
     internal const int ExhaustedFreedIdThreshold = 64;
+    
+    // Gap between weapons spawned for one dead troop, so their physics bodies do not start inside each other.
+    internal const float DeathDropSpacing = 0.3f;
+
+    // Death-drop weapons spawn this high above the troop's position and fall to the ground.
+    internal const float DeathDropHeight = 0.5f;
 }

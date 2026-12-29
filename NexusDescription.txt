@@ -1,73 +1,105 @@
-[center][size=4]Troops [color=#93c47d]drop all their weapons[/color] on death, including [color=#93c47d]holstered[/color] ones.[/size]
-[size=4]Kill an archer who is holding his sword, and he also drops his [color=#93c47d]bow and arrows[/color]. The base game does not do that.[/size]
+[center][size=4]Troops [color=#93c47d]drop all their weapons[/color] on death, including holstered ones.[/size]
+[size=3]Kill an archer who is holding his sword, and he [color=#93c47d]also drops his bow and arrows[/color].[/size]
 
-[color=#93c47d][size=3]Supported game versions: 1.5.7, 1.4.8, 1.4.7.[/size][/color]
+[color=#93c47d][size=3]Supported game versions: 1.5.7. And legacy 1.4.8.[/size][/color]
 
-[img]https://i.ibb.co/RTBcRpnt/Nexus-Desc.jpg[/img][/center]
+[img]https://staticdelivery.nexusmods.com/mods/3174/images/10639/10639-1796153747-1595969849.gif[/img][/center]
+
+[color=#ffff00][size=4]Why this mod exists[/size][/color]
+   In the unmodded game, a dying soldier drops only what he holds in his hands.
+
+[color=#e06666]   An archer who dies with his sword drawn takes his bow and arrows with him.[/color]
+[color=#ea9999]   You run out of arrows next to a dozen dead archers, and there is nothing to pick up.[/color]
+
+[color=#93c47d][size=4]   This mod changes that.[/size][/color]
+
+   Now [color=#93c47d]everything he carried lies next to him[/color]: bow, quiver, throwing weapons, shield and the sword on his belt. Pick up what you need and fight on.
+
+[color=#ffff00][size=4]Quick answers[/size][/color]
+   This mod is [color=#93c47d]plug and play[/color]: install it together with Harmony and play.
+
+[color=#6fa8dc]   Do I have to configure something? [/color][color=#93c47d]No.[/color] All kinds of weapons drop already. The settings are only there if you want to change something.
+[color=#6fa8dc]   Can I add it to an ongoing save? [/color][color=#93c47d]Yes, anytime.[/color] You don't need a new campaign.
+[color=#6fa8dc]   Will it break my save? [/color][color=#93c47d]No.[/color] It writes nothing into your save, so you can also remove it anytime.
+[color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony.
+[color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only a mod that also [color=#e06666]changes what troops drop when they die[/color] can get in its way. If you see something strange with another mod, tell me.
+
+[color=#ffff00][size=4]What's new in v1.5.7.3 (since v1.5.7.2)[/size][/color]
+[color=#ffd966]   This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files".[/color]
+[color=#93c47d]   Better Simplified and Traditional Chinese translations by Cartoonist57.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
-[color=#ffd966]Dying troops drop every weapon they carry, not only the one in their hands.[/color]
-[color=#93c47d]Choose what drops: arrows and bolts, throwing weapons, bows and crossbows, melee weapons, shields.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Empty quivers and pouches are not dropped.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Empty quivers that the base game drops are removed instead of lying on the ground, for better battle performance.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Can drop weapons only in arena practice and tournament fights.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Long battles with many items on the ground no longer run out of the game's internal object slots.[/color]
-[color=#ffd966]Works with or without Mod Configuration Menu.[/color]
-[color=#93c47d]Translations for 12 languages.[/color]
+[color=#6fa8dc][size=3]Every weapon drops[/size][/color]
+[color=#ffd966]   Dying troops drop every weapon they carry, not only the one in their hands.[/color]
+[color=#93c47d]   Choose what drops: arrows and bolts, throwing weapons, bows and crossbows, melee weapons, shields. Each has its own switch.[/color]
+[color=#ffd966]   Dropped weapons disappear after a while, like the ones the game drops itself.[/color]
 
-[center][color=#6fa8dc][size=4]Additional languages included (using copilot ai translation)[/size][/color]
-Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe[/center]
+[color=#6fa8dc][size=3]No empty quivers[/size][/color]
+[color=#ffd966]   Empty quivers and pouches are not dropped.[/color]
+[color=#93c47d]   Empty quivers that the game itself drops are removed, too, instead of lying on the ground. That is better for battle performance.[/color]
+
+[color=#6fa8dc][size=3]Arena Only[/size][/color]
+[color=#ffd966]   Weapons can drop only in arena practice and tournament fights. This is off by default.[/color]
+
+[color=#6fa8dc][size=3]Long battles[/size][/color]
+[color=#ffd966]   Long battles with many items on the ground no longer run out of the game's internal object slots.[/color]
+
+[center][color=#6fa8dc][size=4]Additional languages included (no extra file needed)[/size][/color]
+Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe
+简体中文 and 繁體中文 by [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url], the others using AI translation.
+Want to translate or fix a translation? [color=#93c47d]You have the permission[/color].[/center]
 
 [color=#ffff00][size=4]Settings[/size][/color]
 [color=#6fa8dc]Ranged Ammo[/color]
-[color=#ffd966]Drop Arrows/Bolts[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Drop Throwing Weapons[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Do Not Drop Empty Quivers/Pouches[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Also Apply To Vanilla Drops[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Drop Arrows/Bolts[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Drop Throwing Weapons[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Do Not Drop Empty Quivers/Pouches[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Also Apply To Vanilla Drops[/color] - default [color=#6aa84f]on[/color] (the empty quivers the game itself drops)
 [color=#6fa8dc]Ranged Weapons[/color]
-[color=#ffd966]Drop Bows/Crossbows[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Drop Bows/Crossbows[/color] - default [color=#6aa84f]on[/color]
 [color=#6fa8dc]Melee Weapons[/color]
-[color=#ffd966]Drop Melee Weapons[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Drop Melee Weapons[/color] - default [color=#6aa84f]on[/color]
 [color=#6fa8dc]Shields[/color]
-[color=#ffd966]Drop Shields[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Drop Shields[/color] - default [color=#6aa84f]on[/color]
 [color=#6fa8dc]Scope[/color]
-[color=#ffd966]Arena Only[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]   Arena Only[/color] - default [color=#e06666]off[/color]
 [color=#6fa8dc]Technical settings[/color]
-[color=#ffd966]Logging for debugging[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]   Logging for debugging[/color] - default [color=#e06666]off[/color]
 
-[color=#6fa8dc]With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
-[color=#6fa8dc]Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]TroopsDropAllWeapons[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign or custom battle is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
+[color=#6fa8dc]   With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
+[color=#6fa8dc]   Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]TroopsDropAllWeapons[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign or custom battle starts. If it is deleted or broken, the mod creates a new one with the default values.
 
 [color=#ffff00][size=4]Game versions[/size][/color]
-[color=#93c47d]1.5.7[/color], [color=#93c47d]1.4.8[/color], [color=#93c47d]1.4.7[/color] in the same download. The mod picks the right files for your game by itself.
+[color=#93c47d]   1.5.7[/color]. For 1.4.8, use the last version for it under "Old files".
 
 [color=#ffff00][size=4]Compatibility[/size][/color]
-Can be added/removed [color=#93c47d]anytime[/color].
-Does [color=#93c47d]not add data[/color] to save game files.
-Small Harmony patches on battle code (weapon drops on death, empty quiver drops, reuse of battle object slots).
-Compatibility patch included for [url=https://www.patreon.com/posts/artems-lively-146532586]Artem's Lively Animations[/url] - retreating troops [color=#93c47d]won't drop[/color] empty quivers / pouches.
+   Can be added/removed [color=#93c47d]anytime[/color].
+   Does [color=#93c47d]not add data[/color] to save game files.
+   Small Harmony patches on battle code (empty quiver drops and the reuse of battle object slots).
+   Works with [url=https://www.patreon.com/posts/artems-lively-146532586]Artem's Lively Animations[/url]: retreating troops won't drop empty quivers or pouches.
 
 [color=#ffff00][size=4]Requirements[/size][/color]
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] - [color=#e06666]required[/color].
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] - [color=#6aa84f]optional[/color], for changing the settings in game.
+[color=#e06666]   Required: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
+[color=#6aa84f]   Optional: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], for changing the settings in game.
 
 [color=#ffff00][size=4]Installation[/size][/color]
-Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
-Advisable to use [color=#ffd966]7zip[/color] to extract archive.
-Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
-Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] (and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], if you use it) must be above it.
+   Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
+   Advisable to use [color=#ffd966]7zip[/color] to extract archive.
+   Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
+   Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] (and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], if you use it) must be above it.
 
 [color=#ffff00][size=4]Found a problem?[/size][/color]
-Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
-Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]TroopsDropAllWeapons[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
+   Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
+   Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]TroopsDropAllWeapons[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
 
 [color=#a4c2f4]General Credits:[/color]
-[url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url] who made extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
-[url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
-Mount & Blade Modding community [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
+   Thanks to [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url] for the Simplified and Traditional Chinese translations.
+   Thanks to [url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url], who made the extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
+   Thanks to [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
+   Thanks to the Mount & Blade Modding community and its [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
 
-[color=#a4c2f4]Source On GitHub:[/color] [url=https://github.com/tadastalalas/TroopsDropAllWeapons]https://github.com/tadastalalas/TroopsDropAllWeapons[/url]
-[color=#a4c2f4]Issues, Suggestions & Other Miscellaneous:[/color] [url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]
-[color=#a4c2f4]Comprehensive Bannerlord Modding Guide:[/color] [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11354]Vanilla Plus Proper Modding Notes[/url]
-[color=#a4c2f4]Other Mods:[/color] [url=https://www.nexusmods.com/profile/TadasTheLithuanian/mods]TadasTheLithuanian Nexus Profile[/url]
-[color=#a4c2f4]Support Me On:[/color] [url=https://ko-fi.com/tadasthelithuanian]https://ko-fi.com/tadasthelithuanian[/url] [color=#a4c2f4]or[/color] [url=https://paypal.me/tadastalalas]https://paypal.me/tadastalalas[/url]
+[color=#a4c2f4]Source On GitHub: [/color][url=https://github.com/tadastalalas/TroopsDropAllWeapons]https://github.com/tadastalalas/TroopsDropAllWeapons[/url]
+[color=#a4c2f4]Issues, Suggestions & Other Miscellaneous: [/color][url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]
+[color=#a4c2f4]Comprehensive Bannerlord Modding Guide: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11354]Vanilla Plus Proper Modding Notes[/url]
+[color=#a4c2f4]Other Mods: [/color][url=https://www.nexusmods.com/profile/TadasTheLithuanian/mods]TadasTheLithuanian Nexus Profile[/url]
+[color=#a4c2f4]Support Me On: [/color][url=https://ko-fi.com/tadasthelithuanian]https://ko-fi.com/tadasthelithuanian[/url][color=#a4c2f4] or [/color][url=https://paypal.me/tadastalalas]https://paypal.me/tadastalalas[/url]

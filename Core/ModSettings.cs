@@ -1,7 +1,5 @@
 using System;
 using System.IO;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -14,43 +12,41 @@ namespace TroopsDropAllWeapons.Core;
 // The only place mod code reads settings from. MCM loaded -> MCM. MCM not loaded -> ModConfiguration.xml.
 internal static class ModSettings
 {
-    private const string McmAssemblyName = "MCMv5";
-
     private static ModConfiguration _xml = new();
     private static XmlSerializer? _serializer;
-    private static bool _useMcm;
+    private static McmBridge? _mcm;
 
-    internal static bool DropArrowsBolts => _useMcm ? McmDropArrowsBolts() : _xml.RangedAmmo.DropArrowsBolts;
+    internal static bool DropArrowsBolts => _mcm != null ? _mcm.DropArrowsBolts() : _xml.RangedAmmo.DropArrowsBolts;
 
-    internal static bool DropThrowingWeapons => _useMcm ? McmDropThrowingWeapons() : _xml.RangedAmmo.DropThrowingWeapons;
+    internal static bool DropThrowingWeapons => _mcm != null ? _mcm.DropThrowingWeapons() : _xml.RangedAmmo.DropThrowingWeapons;
 
-    internal static bool DoNotDropEmptyAmmo => _useMcm ? McmDoNotDropEmptyAmmo() : _xml.RangedAmmo.DoNotDropEmptyAmmo;
+    internal static bool DoNotDropEmptyAmmo => _mcm != null ? _mcm.DoNotDropEmptyAmmo() : _xml.RangedAmmo.DoNotDropEmptyAmmo;
 
-    internal static bool ApplyEmptyAmmoCheckToVanilla => _useMcm ? McmApplyEmptyAmmoCheckToVanilla() : _xml.RangedAmmo.ApplyEmptyAmmoCheckToVanilla;
+    internal static bool ApplyEmptyAmmoCheckToVanilla => _mcm != null ? _mcm.ApplyEmptyAmmoCheckToVanilla() : _xml.RangedAmmo.ApplyEmptyAmmoCheckToVanilla;
 
-    internal static bool DropBowsCrossbows => _useMcm ? McmDropBowsCrossbows() : _xml.RangedWeapons.DropBowsCrossbows;
+    internal static bool DropBowsCrossbows => _mcm != null ? _mcm.DropBowsCrossbows() : _xml.RangedWeapons.DropBowsCrossbows;
 
-    internal static bool DropMeleeWeapons => _useMcm ? McmDropMeleeWeapons() : _xml.MeleeWeapons.DropMeleeWeapons;
+    internal static bool DropMeleeWeapons => _mcm != null ? _mcm.DropMeleeWeapons() : _xml.MeleeWeapons.DropMeleeWeapons;
 
-    internal static bool DropShields => _useMcm ? McmDropShields() : _xml.Shields.DropShields;
+    internal static bool DropShields => _mcm != null ? _mcm.DropShields() : _xml.Shields.DropShields;
 
-    internal static bool ArenaOnly => _useMcm ? McmArenaOnly() : _xml.Scope.ArenaOnly;
+    internal static bool ArenaOnly => _mcm != null ? _mcm.ArenaOnly() : _xml.Scope.ArenaOnly;
 
-    internal static bool LoggingEnabled => _useMcm ? McmLoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
+    internal static bool LoggingEnabled => _mcm != null ? _mcm.LoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
 
     private static XmlSerializer Serializer => _serializer ??= new XmlSerializer(typeof(ModConfiguration));
 
     // Called on every game start (campaign and custom battle).
     internal static void Reload()
     {
-        _useMcm = false;
+        _mcm = null;
         _xml = new ModConfiguration();
 
-        if (IsMcmLoaded())
+        if (McmBridge.Current is { } mcm)
         {
-            if (McmHasSettings())
+            if (mcm.HasSettings())
             {
-                _useMcm = true;
+                _mcm = mcm;
                 return;
             }
 
@@ -59,49 +55,6 @@ internal static class ModSettings
 
         _xml = LoadFromFile();
     }
-
-    private static bool IsMcmLoaded()
-    {
-        Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-        for (int i = 0; i < assemblies.Length; i++)
-        {
-            if (assemblies[i].GetName().Name == McmAssemblyName) return true;
-        }
-
-        return false;
-    }
-
-    // Every method that touches MCMSettings must be NoInlining and may only be called when MCM is loaded.
-    // Otherwise the game tries to load MCM's classes and crashes when MCM is not installed.
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmHasSettings() => MCMSettings.Instance != null;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmDropArrowsBolts() => MCMSettings.Instance?.DropArrowsBolts ?? ModConfiguration.DropArrowsBoltsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmDropThrowingWeapons() => MCMSettings.Instance?.DropThrowingWeapons ?? ModConfiguration.DropThrowingWeaponsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmDoNotDropEmptyAmmo() => MCMSettings.Instance?.DoNotDropEmptyAmmo ?? ModConfiguration.DoNotDropEmptyAmmoDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmApplyEmptyAmmoCheckToVanilla() => MCMSettings.Instance?.ApplyEmptyAmmoCheckToVanilla ?? ModConfiguration.ApplyEmptyAmmoCheckToVanillaDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmDropBowsCrossbows() => MCMSettings.Instance?.DropBowsCrossbows ?? ModConfiguration.DropBowsCrossbowsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmDropMeleeWeapons() => MCMSettings.Instance?.DropMeleeWeapons ?? ModConfiguration.DropMeleeWeaponsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmDropShields() => MCMSettings.Instance?.DropShields ?? ModConfiguration.DropShieldsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmArenaOnly() => MCMSettings.Instance?.ArenaOnly ?? ModConfiguration.ArenaOnlyDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmLoggingEnabled() => MCMSettings.Instance?.LoggingEnabled ?? ModConfiguration.LoggingEnabledDefault;
 
     // Every setting is a bool: nothing to clamp.
     private static ModConfiguration LoadFromFile()

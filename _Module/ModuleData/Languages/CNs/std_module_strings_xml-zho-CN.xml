@@ -10,24 +10,24 @@
 		<string id="TDAW_3j4K5l6" text="近战武器" />
 		<string id="TDAW_7m8N9o0" text="盾牌" />
 		<string id="TDAW_p1Q2r3S" text="掉落箭矢／弩箭" />
-		<string id="TDAW_t4U5v6W" text="死亡时掉落箭矢、弩箭与投石索弹。[ 预设：启用 ]" />
+		<string id="TDAW_t4U5v6W" text="死亡时掉落箭矢、弩箭与投石索弹。[ 默认：启用 ]" />
 		<string id="TDAW_x7Y8z9A" text="掉落投掷武器" />
-		<string id="TDAW_b1C2d3E" text="死亡时掉落投斧、飞刀、标枪与石块。[ 预设：启用 ]" />
+		<string id="TDAW_b1C2d3E" text="死亡时掉落投斧、飞刀、标枪与石块。[ 默认：启用 ]" />
 		<string id="TDAW_f4G5h6I" text="不掉落空箭袋／弹药袋" />
-		<string id="TDAW_j7K8l9M" text="若箭矢／弩箭箭袋或投掷武器袋已空，则不掉落。[ 预设：启用 ]" />
+		<string id="TDAW_j7K8l9M" text="若箭矢／弩箭箭袋或投掷武器袋已空，则不掉落。[ 默认：启用 ]" />
 		<string id="TDAW_n1O2p3Q" text="同时套用于原版掉落" />
-		<string id="TDAW_r4S5t6U" text="拦截原版的空箭袋掉落，直接从装备中移除，而不是生成到地面上。可提升战场效能。[ 预设：启用 ]" />
+		<string id="TDAW_r4S5t6U" text="拦截原版的空箭袋掉落，直接从装备中移除，而不是生成到地面上。可提升战场效能。[ 默认：启用 ]" />
 		<string id="TDAW_v7W8x9Y" text="掉落弓／弩" />
-		<string id="TDAW_z1A2b3C" text="死亡时掉落弓、弩与投石索。[ 预设：启用 ]" />
+		<string id="TDAW_z1A2b3C" text="死亡时掉落弓、弩与投石索。[ 默认：启用 ]" />
 		<string id="TDAW_d4E5f6G" text="掉落近战武器" />
-		<string id="TDAW_h7I8j9K" text="死亡时掉落剑、斧、锤、长柄武器、匕首与其他近战武器。[ 预设：启用 ]" />
+		<string id="TDAW_h7I8j9K" text="死亡时掉落剑、斧、锤、长杆武器、匕首与其他近战武器。[ 默认：启用 ]" />
 		<string id="TDAW_l1M2n3O" text="掉落盾牌" />
-		<string id="TDAW_p4Q5r6S" text="死亡时掉落盾牌。[ 预设：启用 ]" />
+		<string id="TDAW_p4Q5r6S" text="死亡时掉落盾牌。[ 默认：启用 ]" />
 		<string id="TDAW_a7R8e9N" text="范围" />
 		<string id="TDAW_a1R2e3N" text="仅限竞技场" />
-		<string id="TDAW_a4R5e6N" text="仅在竞技场练习与竞技大赛中掉落武器。[ 预设：停用 ]" />
-		<string id="TDAW_Vk3qZ8w" text="技术设定" />
-		<string id="TDAW_mT6xR2j" text="除错日志" />
-		<string id="TDAW_H9cLp4u" text="除错日志（仅限英文）。[ 预设：停用 ]" />
+		<string id="TDAW_a4R5e6N" text="仅在竞技场练习与竞技大赛中掉落武器。[ 默认：禁用 ]" />
+		<string id="TDAW_Vk3qZ8w" text="技术设置" />
+		<string id="TDAW_mT6xR2j" text="调试日志" />
+		<string id="TDAW_H9cLp4u" text="调试日志（仅限英文）。[ 默认：禁用 ]" />
 	</strings>
 </base>

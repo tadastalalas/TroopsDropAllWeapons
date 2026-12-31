@@ -21,6 +21,10 @@ internal static class Balance
     // Gap between weapons spawned for one dead troop, so their physics bodies do not start inside each other.
     internal const float DeathDropSpacing = 0.3f;
 
-    // Death-drop weapons spawn this high above the troop's position and fall to the ground.
+    // Lowest start of a death-drop weapon above the troop's position, and its height if it has no usable place on the body.
+    // Shields that hang lower on the body start where they hang.
     internal const float DeathDropHeight = 0.5f;
+
+    // A weapon on the body farther than this from the troop's position has no usable place (a rider's weapons are well inside).
+    internal const float MaxOnBodyDistance = 4f;
 }

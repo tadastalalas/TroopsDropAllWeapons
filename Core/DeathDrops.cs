@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System;
+using System.Runtime.CompilerServices;
 using System.Text;
 using TaleWorlds.Core;
 using TaleWorlds.Engine;
@@ -55,26 +56,70 @@ internal static class DeathDrops
             if (DropRules.IsSkippedEmptyAmmo(primaryWeapon, weapon)) continue;
             if (DropRules.IsBurningAreaWeapon(primaryWeapon)) continue;
 
-            SpawnedItemEntity? copy = DropRules.SpawnDeathDrop(mission, weapon, GetSpawnFrame(agent, slot, spawned));
+            MatrixFrame frame = GetSpawnFrame(mission, agent, slot, primaryWeapon.IsShield, spawned, out string place);
+            SpawnedItemEntity? copy = DropRules.SpawnDeathDrop(mission, weapon, frame);
             if (copy == null) continue;
 
             copies.BySlot[(int)slot] = copy;
             spawned++;
-            log?.Append(' ').Append(slot).Append('=').Append(weapon.Item?.StringId);
+            // up: 1 or -1 = the weapon starts upright, 0 = it starts flat. height: above the troop's position.
+            log?.Append(' ').Append(slot).Append('=').Append(weapon.Item?.StringId).Append(" (").Append(place)
+                .Append(FormattableString.Invariant($", up={frame.rotation.u.z:F2}, height={frame.origin.z - agent.Position.z:F2})"));
         }
 
         if (log != null && spawned > 0) TdawLog.Debug($"Death drop agent={agent.Index}: copied{log}");
     }
 
-    // Where the weapon hangs on the body, like the engine's drops; next to the feet if the body has no mesh for the slot.
-    private static MatrixFrame GetSpawnFrame(Agent agent, EquipmentIndex slot, int dropIndex)
+    // Starts where the weapon hangs on the body, like the engine's drops; otherwise next to the feet. Everything but shields
+    // is laid flat: our copies get no push from the engine, so a steep one could stay standing. Why: Docs\WeaponDrops.md.
+    private static MatrixFrame GetSpawnFrame(Mission mission, Agent agent, EquipmentIndex slot, bool isShield, int dropIndex, out string place)
     {
-        //WeakGameEntity onBody = agent.GetWeaponEntityFromEquipmentSlot(slot);
-        //if (onBody.IsValid) return onBody.GetGlobalFrame();
+        Vec3 feet = agent.Position;
+        if (TryGetFrameOnBody(agent, slot, out MatrixFrame frame))
+        {
+            place = "from body";
+            if (isShield) return frame;
 
-        MatrixFrame frame = MatrixFrame.Identity;
-        frame.origin = agent.Position + new Vec3(Balance.DeathDropSpacing * dropIndex, 0f, Balance.DeathDropHeight);
+            frame.rotation = GetFlatRotation(mission, agent);
+            // A flat weapon this low would start inside the ground.
+            frame.origin.z = Math.Max(frame.origin.z, feet.z + Balance.DeathDropHeight);
+            return frame;
+        }
+
+        place = "at feet";
+        frame = MatrixFrame.Identity;
+        if (!isShield) frame.rotation = GetFlatRotation(mission, agent);
+        frame.origin = feet + frame.rotation.s * (Balance.DeathDropSpacing * dropIndex) + Vec3.Up * Balance.DeathDropHeight;
         return frame;
+    }
+
+    private static bool TryGetFrameOnBody(Agent agent, EquipmentIndex slot, out MatrixFrame frame)
+    {
+        frame = MatrixFrame.Identity;
+        WeakGameEntity onBody = agent.GetWeaponEntityFromEquipmentSlot(slot);
+        if (!onBody.IsValid) return false;
+
+        frame = onBody.GetGlobalFrame();
+        // Written so that an invalid (NaN) position is refused too.
+        if (!(frame.origin.Distance(agent.Position) <= Balance.MaxOnBodyDistance)) return false;
+
+        if (!frame.rotation.IsOrthonormal()) frame.rotation.Orthonormalize();
+        return true;
+    }
+
+    // Weapon models stand along their up axis: without a rotation they start with the tip to the sky and can stay so.
+    // Here that axis points where the troop faced, along the slope of the terrain.
+    private static Mat3 GetFlatRotation(Mission mission, Agent agent)
+    {
+        Vec3 normal = mission.Scene.GetNormalAt(agent.Position.AsVec2);
+        if (!(normal.z > 0f)) normal = Vec3.Up;
+        normal.Normalize();
+
+        Vec3 facing = agent.GetMovementDirection().ToVec3();
+        Vec3 along = facing - normal * Vec3.DotProduct(facing, normal);
+        along.Normalize();
+        Vec3 side = Vec3.CrossProduct(normal, along);
+        return new Mat3(in side, in normal, in along);
     }
 
     // The engine empties a slot when it drops it: a copied slot that is empty now was dropped by the engine.

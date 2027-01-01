@@ -71,7 +71,7 @@ internal static class DeathDrops
     }
 
     // Starts where the weapon hangs on the body, like the engine's drops; otherwise next to the feet. Everything but shields
-    // is laid flat: our copies get no push from the engine, so a steep one could stay standing. Why: Docs\WeaponDrops.md.
+    // is laid flat: our copies get no push from the engine, so a steep one could stay standing. Why: notes, WeaponDrops.
     private static MatrixFrame GetSpawnFrame(Mission mission, Agent agent, EquipmentIndex slot, bool isShield, int dropIndex, out string place)
     {
         Vec3 feet = agent.Position;
